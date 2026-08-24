@@ -20,4 +20,17 @@ describe('adapter public origins', () => {
     expect(cookieShouldBeSecure({ forwardedProto: 'http' })).toBe(false)
     expect(sessionCookie('tok', 60, { secure: true })).toContain('Secure')
   })
+
+  it('can allow Cloudflare tunnel hosts when asked', () => {
+    expect(allowedOrigin('https://abc.trycloudflare.com', { allowCloudflare: '1' })).toBe(true)
+    expect(allowedOrigin('http://abc.trycloudflare.com', { allowCloudflare: '1' })).toBe(false)
+    expect(allowedOrigin('https://abc.pages.dev', { allowCloudflare: '1' })).toBe(false)
+    expect(allowedOrigin('https://evil.example', { allowCloudflare: '1' })).toBe(false)
+  })
+
+  it('can allow github.io hosts when asked', () => {
+    expect(allowedOrigin('https://4fgf8hk5m2-create.github.io', { allowGithubPages: '1' })).toBe(true)
+    expect(allowedOrigin('http://4fgf8hk5m2-create.github.io', { allowGithubPages: '1' })).toBe(false)
+    expect(allowedOrigin('https://evil.example', { allowGithubPages: '1' })).toBe(false)
+  })
 })

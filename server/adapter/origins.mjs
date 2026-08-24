@@ -12,14 +12,45 @@ export function listedOrigins(raw = process.env.ADAPTER_ALLOWED_ORIGINS ?? '') {
     .filter(Boolean)
 }
 
+export function isHttpsGithubPages(origin) {
+  try {
+    const url = new URL(String(origin).trim())
+    if (url.protocol !== 'https:') return false
+    const host = url.hostname
+    return host === 'github.io' || host.endsWith('.github.io')
+  } catch {
+    return false
+  }
+}
+
+export function isHttpsCloudflareTunnel(origin) {
+  try {
+    const url = new URL(String(origin).trim())
+    if (url.protocol !== 'https:') return false
+    const host = url.hostname
+    return host === 'trycloudflare.com'
+      || host.endsWith('.trycloudflare.com')
+      || host === 'cfargotunnel.com'
+      || host.endsWith('.cfargotunnel.com')
+  } catch {
+    return false
+  }
+}
+
 export function allowedOrigin(origin, {
   extra = process.env.ADAPTER_ALLOWED_ORIGINS,
   allowVercel = process.env.ADAPTER_ALLOW_VERCEL,
+  allowCloudflare = process.env.ADAPTER_ALLOW_CLOUDFLARE,
+  allowGithubPages = process.env.ADAPTER_ALLOW_GITHUB_PAGES,
 } = {}) {
   if (!origin) return false
   const normalized = String(origin).trim().replace(/\/+$/, '')
   if (LOCAL_DEV.includes(normalized)) return true
   if (listedOrigins(extra).includes(normalized)) return true
+  const githubOn = allowGithubPages === '1' || allowGithubPages === 'true'
+  if (githubOn && isHttpsGithubPages(normalized)) return true
+  const cloudflareOn = allowCloudflare === '1' || allowCloudflare === 'true'
+  if (cloudflareOn && isHttpsCloudflareTunnel(normalized)) return true
   const vercelOn = allowVercel === '1' || allowVercel === 'true'
   if (vercelOn) {
     try {

@@ -94,11 +94,28 @@ export function createCampusPreviewAssetSet(
   }
 }
 
+export function resolvePreviewAssetBaseUrl(
+  configured?: string,
+  { prod = false, baseUrl = '/' }: { prod?: boolean; baseUrl?: string } = {},
+) {
+  const value = configured?.trim()
+  const prefix = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`
+  if (value) {
+    if (/^https?:\/\//.test(value) || value.startsWith('/')) return value.replace(/\/+$/, '')
+    return `${prefix}${value}`.replace(/\/{2,}/g, '/')
+  }
+  if (prod) return `${prefix}campus-preview`.replace(/\/{2,}/g, '/')
+  return undefined
+}
+
 export function currentCampusPreviewEnvironment(): CampusPreviewEnvironment {
   return {
     featureEnabled: import.meta.env.VITE_PROMA_FULL_CAMPUS_PREVIEW,
     switchEnabled: import.meta.env.VITE_PROMA_CAMPUS_PREVIEW_SWITCH,
-    assetBaseUrl: import.meta.env.VITE_PROMA_PREVIEW_ASSET_BASE_URL,
+    assetBaseUrl: resolvePreviewAssetBaseUrl(import.meta.env.VITE_PROMA_PREVIEW_ASSET_BASE_URL, {
+      prod: import.meta.env.PROD,
+      baseUrl: import.meta.env.BASE_URL,
+    }),
   }
 }
 

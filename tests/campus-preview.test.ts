@@ -3,6 +3,7 @@ import {
   campusPreviewSwitchEnabled,
   createCampusPreviewAssetSet,
   resolveCampusPreviewMode,
+  resolvePreviewAssetBaseUrl,
   withCampusPreviewMode,
 } from '../src/config/campusPreview'
 import { resolveAgentPlacement } from '../src/config/agentPlacements'
@@ -38,6 +39,15 @@ describe('isolated full-campus preview mode', () => {
       agentBase: '/preview-staging/agent-v52/runs/20260820T092000Z/optimized/agent_base.glb',
     })
     expect(Object.values(assets).every((url) => !url.startsWith('/assets/3d/'))).toBe(true)
+  })
+
+  it('prefixes campus assets with the GitHub Pages base path', () => {
+    expect(resolvePreviewAssetBaseUrl(undefined, { prod: true, baseUrl: '/proma-spatial-office-v3/' })).toBe(
+      '/proma-spatial-office-v3/campus-preview',
+    )
+    expect(resolvePreviewAssetBaseUrl('campus-preview', { prod: true, baseUrl: '/proma-spatial-office-v3/' })).toBe(
+      '/proma-spatial-office-v3/campus-preview',
+    )
   })
 })
 
