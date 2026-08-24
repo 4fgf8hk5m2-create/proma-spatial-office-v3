@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'" />
+    <title>Proma 办公园区 · 只读模式</title>
+    <style>
+      :root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; color: #edf7f6; background: #101b24; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: linear-gradient(160deg, #142735, #0c151d 70%); }
+      main { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 48px; }
+      header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+      h1 { margin: 0 0 7px; font-size: clamp(22px, 4vw, 34px); }
+      header p { margin: 0; color: #9eb3bc; line-height: 1.65; }
+      .mode { flex: none; padding: 7px 11px; border: 1px solid #516a78; border-radius: 999px; color: #b8d7de; background: #1c303c; font-size: 12px; }
+      .summary { display: flex; gap: 10px; margin: 0 0 18px; }
+      .summary span { padding: 8px 11px; border: 1px solid #304854; border-radius: 9px; color: #b7cad1; background: #152630; font-size: 13px; }
+      .summary b { margin-left: 5px; color: #f5fbfa; }
+      #workspace-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+      article { min-height: 154px; padding: 14px; border: 1px solid #304956; border-radius: 13px; background: #172832; box-shadow: 0 14px 34px rgba(0,0,0,.16); }
+      article h2 { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 12px; font-size: 15px; }
+      article h2 small { color: #89a2ad; font-size: 11px; font-weight: 500; }
+      ol { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 0; padding: 0; list-style: none; }
+      li { min-width: 0; padding: 7px 8px; border-radius: 7px; background: #20343e; color: #aebfc5; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      li::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #607680; }
+      li.occupied { color: #e8f6f2; }
+      li.occupied::before { background: #52d3a0; box-shadow: 0 0 8px #52d3a0; }
+      .error { padding: 16px; border: 1px solid #764c51; border-radius: 10px; color: #f0c1c3; background: #342126; }
+      footer { margin-top: 22px; color: #7f969f; font-size: 12px; line-height: 1.6; }
+      @media (max-width: 900px) { #workspace-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 560px) { main { width: min(100% - 22px, 1180px); padding-top: 20px; } header { display: block; } .mode { display: inline-block; margin-top: 14px; } #workspace-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Proma 3D办公园区</h1>
+          <p>当前设备使用简化视图。可查看工作区与席位状态，不能在此页面下达任务或修改配置。</p>
+        </div>
+        <span class="mode">只读 · 低配 / 无WebGL</span>
+      </header>
+      <div class="summary" aria-live="polite">
+        <span>工作区 <b id="workspace-count">—</b></span>
+        <span>工位 <b id="workstation-count">—</b></span>
+        <span>在岗 <b id="occupied-count">—</b></span>
+      </div>
+      <section id="workspace-grid" aria-label="工作区席位快照"></section>
+      <noscript><p class="error">需要启用JavaScript才能读取本地只读工作区数据。</p></noscript>
+      <footer>该视图不连接Proma/Hermes，不含生产密钥，也不代表实时任务已经执行。恢复WebGL后请返回主园区。</footer>
+    </main>
+    <script>
+      const grid = document.querySelector('#workspace-grid')
+      fetch('./workspaces.json', { credentials: 'same-origin' })
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`)
+          return response.json()
+        })
+        .then((data) => {
+          const workstations = data.workspaces.flatMap((workspace) => workspace.workstations)
+          document.querySelector('#workspace-count').textContent = String(data.workspaces.length)
+          document.querySelector('#workstation-count').textContent = String(workstations.length)
+          document.querySelector('#occupied-count').textContent = String(workstations.filter((seat) => seat.state === 'occupied').length)
+          for (const workspace of data.workspaces) {
+            const article = document.createElement('article')
+            const heading = document.createElement('h2')
+            heading.append(document.createTextNode(workspace.label))
+            const count = document.createElement('small')
+            count.textContent = `${workspace.workstations.filter((seat) => seat.state === 'occupied').length}/${workspace.workstations.length} 在岗`
+            heading.append(count)
+            const list = document.createElement('ol')
+            for (const seat of workspace.workstations) {
+              const item = document.createElement('li')
+              item.className = seat.state
+              item.textContent = seat.label
+              item.title = seat.label
+              list.append(item)
+            }
+            article.append(heading, list)
+            grid.append(article)
+          }
+        })
+        .catch((error) => {
+          grid.innerHTML = ''
+          const message = document.createElement('p')
+          message.className = 'error'
+          message.textContent = `只读数据暂时不可用：${error.message}`
+          grid.append(message)
+        })
+    </script>
+  </body>
+</html>

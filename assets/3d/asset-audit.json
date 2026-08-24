@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "asset_version": "1.0.0",
+  "blender_version": "5.2.0 LTS",
+  "assets": [
+    {
+      "id": "campus_shell",
+      "bytes": 127040,
+      "sha256": "cab92a65f235edf2359d4d545daaa0ba0d010c661da95cb66491bdd714d26fea",
+      "nodes": 37,
+      "meshes": 22,
+      "materials": 4,
+      "animations": [],
+      "triangles_glb": 1656
+    },
+    {
+      "id": "workstation_kit",
+      "bytes": 335372,
+      "sha256": "5721666dfa3322c87507043476eb9b1e1fde6b870e7cfec28602e681bae29af6",
+      "nodes": 65,
+      "meshes": 45,
+      "materials": 7,
+      "animations": [],
+      "triangles_glb": 4448
+    },
+    {
+      "id": "environment_kit",
+      "bytes": 252600,
+      "sha256": "f33558e3b4f612f7cf137e176964bfe83b13b6f5f0d34216f79042e93c6a08af",
+      "nodes": 37,
+      "meshes": 31,
+      "materials": 9,
+      "animations": [],
+      "triangles_glb": 3244
+    },
+    {
+      "id": "agent_base",
+      "bytes": 243376,
+      "sha256": "065902093f97a1801eac43a7e426cd65d083d1ad89e613462c45e0009b10f2e7",
+      "nodes": 37,
+      "meshes": 13,
+      "materials": 5,
+      "animations": [
+        "Idle",
+        "Sit",
+        "SitDown",
+        "StandUp",
+        "Talk",
+        "Type",
+        "Walk"
+      ],
+      "triangles_glb": 2172
+    },
+    {
+      "id": "hero_props",
+      "bytes": 224176,
+      "sha256": "b47a125846836a48cf6106dc7aa29342e714ef266a0a5f06116c52957da30252",
+      "nodes": 39,
+      "meshes": 35,
+      "materials": 9,
+      "animations": [],
+      "triangles_glb": 2984
+    }
+  ],
+  "total_glb_bytes": 1182564,
+  "failures": [],
+  "warnings": []
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 88" role="img" aria-label="P Floor">
+  <path d="M8 64 L48 82 L88 64 L48 46 Z" fill="#7183f1" fill-opacity=".55"/>
+  <path d="M8 54 L48 72 L88 54 L48 36 Z" fill="#f4f8fa"/>
+  <text x="48" y="44" text-anchor="middle" font-family="SF Pro Display, Avenir Next, Helvetica Neue, sans-serif" font-size="30" font-weight="730" fill="#122028">P</text>
+</svg>

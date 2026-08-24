@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "sha256",
+  "assetRoot": ".",
+  "budgets": {
+    "firstLoad3dBytes": 12582912,
+    "all3dBytes": 31457280
+  },
+  "assets": [
+    {
+      "path": "asset-audit.json",
+      "bytes": 1593,
+      "sha256": "c120b407b5bd8319ee15d11f89a0ead1bde3c92a56912070035978d4511479fb",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 4062,
+      "sha256": "5ca7b0070991fb5834e5130c55919d54b2a2b5784525da6a4e9f3d58e7fb1cfa",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "optimized/agent_base.glb",
+      "bytes": 117736,
+      "sha256": "e1c0426fa51a8957f79d99e5aa174d3fd8a07584a0305d105454055e6275e5d2",
+      "scope": "3d",
+      "firstLoad": true
+    },
+    {
+      "path": "optimized/campus_shell.glb",
+      "bytes": 26260,
+      "sha256": "692f1257c678e068e0601079a1719cde3d2c712da16f0c8c3c4508df6c031f4d",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "optimized/environment_kit.glb",
+      "bytes": 78904,
+      "sha256": "70c666356d40fb10c312dd3aa7595a8d1707338ed17422b853097fe643c32167",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "optimized/hero_props.glb",
+      "bytes": 68544,
+      "sha256": "55c4b161250139ea13dd11499d02b062f2ee0ac5f05bbb02b54494449740ffbb",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "optimized/workstation_kit.glb",
+      "bytes": 106496,
+      "sha256": "9d22b46088a8c74309cabb15dd9097f1fc86849b9382720d67d7ff91538a57a4",
+      "scope": "3d",
+      "firstLoad": true
+    },
+    {
+      "path": "source/agent_base.glb",
+      "bytes": 243376,
+      "sha256": "065902093f97a1801eac43a7e426cd65d083d1ad89e613462c45e0009b10f2e7",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "source/campus_shell.glb",
+      "bytes": 127040,
+      "sha256": "cab92a65f235edf2359d4d545daaa0ba0d010c661da95cb66491bdd714d26fea",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "source/environment_kit.glb",
+      "bytes": 252600,
+      "sha256": "f33558e3b4f612f7cf137e176964bfe83b13b6f5f0d34216f79042e93c6a08af",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "source/hero_props.glb",
+      "bytes": 224176,
+      "sha256": "b47a125846836a48cf6106dc7aa29342e714ef266a0a5f06116c52957da30252",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "source/workstation_kit.glb",
+      "bytes": 335372,
+      "sha256": "5721666dfa3322c87507043476eb9b1e1fde6b870e7cfec28602e681bae29af6",
+      "scope": "3d",
+      "firstLoad": false
+    }
+  ]
+}
