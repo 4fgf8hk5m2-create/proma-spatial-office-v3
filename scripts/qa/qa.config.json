@@ -1,0 +1,49 @@
+{
+  "budgets": {
+    "firstLoad3dBytes": 12582912,
+    "all3dBytes": 31457280
+  },
+  "manifestFileName": "3d-asset-manifest.json",
+  "asset3dExtensions": [
+    ".glb",
+    ".gltf",
+    ".bin",
+    ".ktx2",
+    ".basis",
+    ".hdr",
+    ".exr"
+  ],
+  "textureExtensions": [
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".avif"
+  ],
+  "asset3dDirectoryNames": [
+    "3d",
+    "models",
+    "model",
+    "textures",
+    "environment"
+  ],
+  "requiredDataTypes": [
+    "WorkspaceId",
+    "WorkspaceConfig",
+    "WorkstationConfig",
+    "AgentAssignment",
+    "PathNode",
+    "PathEdge",
+    "SceneQuality"
+  ],
+  "allowedGlassRootClasses": [
+    "liquid-glass-root"
+  ],
+  "forbiddenGsapProperties": [
+    "width",
+    "height",
+    "top",
+    "left",
+    "filter"
+  ]
+}

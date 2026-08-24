@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "sha256",
+  "assetRoot": ".",
+  "budgets": {
+    "firstLoad3dBytes": 12582912,
+    "all3dBytes": 31457280
+  },
+  "assets": [
+    {
+      "path": "optimized/agent_base.glb",
+      "bytes": 136952,
+      "sha256": "178734abf6c37124c8f8f38ade394fd4d6f3c4449a82c56bf33021c5fb328cca",
+      "scope": "3d",
+      "firstLoad": true
+    },
+    {
+      "path": "reports/optimized-accent-mask.json",
+      "bytes": 1979,
+      "sha256": "9ed24ea7ebc9ea6b469ac3520d93fd9acddce286a1fead625347465ab969c114",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "reports/optimized-contract.json",
+      "bytes": 5562,
+      "sha256": "e7e4a9361caed6586b7846742a54e521111145b851bd858f5ec2020f5dd6bc43",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "reports/optimized-three-runtime.json",
+      "bytes": 33063,
+      "sha256": "d8687cc0bab53a1162cac503c92449913a9600bdf45e01b56d1a3a5fa10e0ee0",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "reports/optimized-validator.md",
+      "bytes": 1677,
+      "sha256": "de356adee8118ccd310aa8facdd1d8748a1b5abfac97487144f6dbf87f4694ea",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "reports/runtime-clone-smoke.json",
+      "bytes": 1720,
+      "sha256": "1455768e27772d508b68bcc302bf19df6ca6456351bbbe0a58fc9ce3a332ea15",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "reports/source-accent-mask.json",
+      "bytes": 1975,
+      "sha256": "0b3d6bc82686bde866e663b9bceb2658037b6b52e2ac94ae02651c5b275efec3",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "reports/source-contract.json",
+      "bytes": 5501,
+      "sha256": "62d0fe2cfcdbf69839212b1f60f1dc76604b935227e9939489dd9c3cce1026ad",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "reports/source-three-runtime.json",
+      "bytes": 32288,
+      "sha256": "b2fe194fa5b08593789f0c62598cced2b7325dc56063e1a060b034a72bb94643",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "reports/source-validator.md",
+      "bytes": 1075,
+      "sha256": "56f654313ebcf79e21240605531c55545a6c949a137c24f94c468e25ba0585c3",
+      "scope": "3d",
+      "firstLoad": false
+    },
+    {
+      "path": "source/agent_base.glb",
+      "bytes": 473328,
+      "sha256": "e139efe0d78e616c75ac3ab39eb591f624de5b3021b3729b6479102354c916fd",
+      "scope": "3d",
+      "firstLoad": false
+    }
+  ]
+}

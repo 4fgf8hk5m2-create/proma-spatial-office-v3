@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "expectedAssets": {
+    "campus_shell": {
+      "category": "environment",
+      "requiredNodes": ["ROOT_CAMPUS_SHELL"],
+      "requiredPrefix": "ANCHOR_WORKSPACE_",
+      "requiredPrefixCount": 10,
+      "maxBytes": 8388608,
+      "maxTriangles": 200000,
+      "maxDrawCalls": 64
+    },
+    "environment_kit": {
+      "category": "environment",
+      "requiredNodes": ["ROOT_ENVIRONMENT_KIT"],
+      "maxBytes": 8388608,
+      "maxTriangles": 80000,
+      "maxDrawCalls": 64
+    },
+    "workstation_kit": {
+      "category": "furniture",
+      "requiredNodes": [
+        "ROOT_WORKSTATION_STANDARD",
+        "ROOT_WORKSTATION_CEO",
+        "ANCHOR_SEAT_ROOT",
+        "ANCHOR_SCREEN_LOOK",
+        "ANCHOR_KEYBOARD_L",
+        "ANCHOR_KEYBOARD_R",
+        "ANCHOR_STAND_L",
+        "ANCHOR_STAND_R",
+        "ANCHOR_APPROACH",
+        "ANCHOR_CAMERA_FOCUS"
+      ],
+      "maxBytes": 8388608,
+      "maxTriangles": 12000,
+      "maxDrawCalls": 64
+    },
+    "hero_props": {
+      "category": "screens",
+      "requiredNodes": ["ROOT_HERO_PROPS", "ROOT_PROMA_DISPATCH_HUB"],
+      "maxBytes": 8388608,
+      "maxTriangles": 80000,
+      "maxDrawCalls": 64
+    },
+    "agent_base": {
+      "category": "people",
+      "requiredNodes": ["ROOT_AGENT_VISUAL", "RIG_AGENT_BASE"],
+      "requiredAnimations": ["Idle", "Walk", "Sit", "Type", "Talk", "SitDown", "StandUp"],
+      "maxBytes": 2097152,
+      "minTriangles": 8000,
+      "maxTriangles": 12000,
+      "maxDrawCalls": 2,
+      "maxMaterials": 2,
+      "maxBones": 32
+    }
+  },
+  "candidateAssets": {
+    "campus_environment": {
+      "category": "environment",
+      "requiredNodes": ["ROOT_CAMPUS_ENVIRONMENT"],
+      "maxBytes": 12582912,
+      "maxTriangles": 350000,
+      "maxDrawCalls": 110
+    },
+    "workstation_furniture_kit": {
+      "category": "furniture",
+      "requiredNodes": ["ROOT_WORKSTATION_FURNITURE_KIT"],
+      "requiredNodeAlternatives": [
+        ["ROOT_WORKSTATION_STANDARD", "ROOT_WORKSTATION_STANDARD_V51"],
+        ["ROOT_WORKSTATION_CEO", "ROOT_CEO_WORKSTATION", "ROOT_WORKSTATION_CEO_REFINED_V7"],
+        ["ROOT_WORKSTATION_STANDBY", "ROOT_WORKSTATION_IDLE", "ROOT_WORKSTATION_STANDARD_STANDBY_V8"]
+      ],
+      "maxBytes": 8388608,
+      "maxTriangles": 12000,
+      "maxDrawCalls": 64
+    },
+    "department_hero_props": {
+      "category": "screens",
+      "requiredNodes": ["ROOT_DEPARTMENT_HERO_PROPS"],
+      "maxBytes": 8388608,
+      "maxTriangles": 100000,
+      "maxDrawCalls": 64
+    },
+    "agent_base": {
+      "category": "people",
+      "requiredNodes": ["ROOT_AGENT_VISUAL", "RIG_AGENT_BASE"],
+      "requiredAnimations": ["Idle", "Walk", "Sit", "Type", "Talk", "SitDown", "StandUp"],
+      "maxBytes": 2097152,
+      "minTriangles": 8000,
+      "maxTriangles": 12000,
+      "maxDrawCalls": 2,
+      "maxMaterials": 2,
+      "maxBones": 32
+    }
+  },
+  "budgets": {
+    "firstLoadBytes": 12582912,
+    "allRuntimeBytes": 31457280,
+    "staticAssetTrianglesHard": 500000,
+    "staticAssetDrawCallsHard": 150,
+    "runtimeTrianglesHard": 500000,
+    "runtimeDrawCallsHard": 150,
+    "agentTrianglesAt24Hard": 288000,
+    "agentDrawCallsAt24Hard": 48,
+    "textureMemoryMbHard": 128
+  },
+  "screenNodePattern": "SCREEN|DISPLAY|MONITOR|WORLD.?MONITOR",
+  "minimumScreenNodes": 2
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P Floor · Logo 对照</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "SF Pro Display", "Avenir Next", "PingFang SC", sans-serif;
+      color: #122028;
+      background: #b7d4e4;
+      padding: 36px 40px 64px;
+    }
+    h1 { font-size: 22px; letter-spacing: -.03em; }
+    .lead { margin: 6px 0 28px; color: rgba(18,32,40,.58); font-size: 13px; }
+    .grid { display: grid; gap: 18px; }
+    .card {
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,.1));
+      box-shadow: inset 0 1px 0 #fff, 0 16px 40px rgba(16,40,52,.1);
+    }
+    .card header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    .card h2 { font-size: 15px; }
+    .card small { color: rgba(18,32,40,.5); font-size: 12px; }
+    .stage {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      min-height: 160px; padding: 18px 22px; border-radius: 20px;
+    }
+    .day { background: linear-gradient(180deg, #d7eaf2, #a9c9d8); }
+    .night { background: linear-gradient(180deg, #1a2636, #121c2a); color: #edf5f6; }
+    .sizes { display: flex; align-items: end; gap: 16px; }
+    .sizes figure { text-align: center; }
+    .sizes figcaption { margin-top: 6px; font-size: 10px; opacity: .55; }
+    .word { display: flex; align-items: center; gap: 12px; font-weight: 640; letter-spacing: -.04em; }
+    .word span { font-size: 28px; }
+    .note { margin-top: 10px; color: rgba(18,32,40,.48); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>P Floor 标志三稿</h1>
+  <p class="lead">和顶栏那个 P 同源。玻璃一块、楼板一块、字标一块。点下方 SVG 可另存。</p>
+
+  <div class="grid">
+    <article class="card">
+      <header><h2>玻璃 P</h2><small>现用顶栏的正经版</small></header>
+      <div class="stage day">
+        <a href="mark-glass.svg" download>
+          <svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="玻璃 P">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff"/>
+                <stop offset="1" stop-color="#e4eef3"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="76" height="76" rx="24" fill="url(#g1)" stroke="rgba(255,255,255,.9)"/>
+            <text x="44" y="58" text-anchor="middle" font-family="SF Pro Display, Avenir Next, sans-serif" font-size="44" font-weight="720" letter-spacing="-2">P</text>
+          </svg>
+        </a>
+        <div class="sizes">
+          <figure><svg width="48" height="48" viewBox="0 0 88 88"><use href="#clone1"/></svg><figcaption>48</figcaption></figure>
+        </div>
+        <div class="word">
+          <svg width="36" height="36" viewBox="0 0 88 88">
+            <rect x="6" y="6" width="76" height="76" rx="24" fill="#fff"/>
+            <text x="44" y="58" text-anchor="middle" font-family="SF Pro Display, sans-serif" font-size="44" font-weight="720">P</text>
+          </svg>
+          <span>P Floor</span>
+        </div>
+      </div>
+      <p class="note">最省事，和现在 HUD 连续。16px 也能认。</p>
+    </article>
+
+    <article class="card">
+      <header><h2>楼板 P</h2><small>一层楼 + P，空间办公室</small></header>
+      <div class="stage night">
+        <a href="mark-slab.svg" download>
+          <svg width="96" height="88" viewBox="0 0 96 88" role="img" aria-label="楼板 P">
+            <path d="M10 62 L48 78 L86 62 L48 46 Z" fill="rgba(113,131,241,.55)"/>
+            <path d="M10 54 L48 70 L86 54 L48 38 Z" fill="#f4f8fa"/>
+            <text x="48" y="44" text-anchor="middle" font-family="SF Pro Display, sans-serif" font-size="30" font-weight="730" fill="#122028">P</text>
+          </svg>
+        </a>
+        <div class="word" style="color:#edf5f6">
+          <svg width="42" height="38" viewBox="0 0 96 88">
+            <path d="M10 62 L48 78 L86 62 L48 46 Z" fill="rgba(113,131,241,.55)"/>
+            <path d="M10 54 L48 70 L86 54 L48 38 Z" fill="#f4f8fa"/>
+            <text x="48" y="44" text-anchor="middle" font-family="SF Pro Display, sans-serif" font-size="30" font-weight="730" fill="#122028">P</text>
+          </svg>
+          <span>P Floor</span>
+        </div>
+      </div>
+      <p class="note">有「楼」的意思。小尺寸菱形会糊，适合启动画面、登录门。</p>
+    </article>
+
+    <article class="card">
+      <header><h2>字标</h2><small>P 咬住 Floor 的横线</small></header>
+      <div class="stage day">
+        <a href="mark-word.svg" download>
+          <svg width="220" height="56" viewBox="0 0 220 56" role="img" aria-label="P Floor 字标">
+            <text x="0" y="40" font-family="SF Pro Display, Avenir Next, sans-serif" font-size="40" font-weight="720" letter-spacing="-1.6">P</text>
+            <rect x="28" y="33" width="190" height="3.2" rx="1.6" fill="#7183f1"/>
+            <text x="32" y="30" font-family="SF Pro Display, sans-serif" font-size="22" font-weight="560" letter-spacing=".12em" fill="#2a414a">FLOOR</text>
+          </svg>
+        </a>
+      </div>
+      <p class="note">登录页、浏览器标签、文档封面。顶栏太窄，顶栏仍应用单 P。</p>
+    </article>
+  </div>
+</body>
+</html>

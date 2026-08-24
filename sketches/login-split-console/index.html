@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P Floor · 分栏控制台</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "SF Pro Display", "Avenir Next", "PingFang SC", sans-serif;
+      color: #122028;
+      background: #b7d4e4;
+    }
+    .sheet {
+      position: fixed; inset: 36px;
+      display: grid; grid-template-columns: 42% 1fr;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 36px; overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.08));
+      backdrop-filter: blur(24px) saturate(1.65);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 30px 70px rgba(16,40,52,.14);
+    }
+    .ident {
+      padding: 48px 40px;
+      background: linear-gradient(180deg, rgba(255,255,255,.2), transparent);
+    }
+    .mark {
+      width: 48px; height: 48px; border-radius: 16px;
+      display: grid; place-items: center;
+      font-size: 22px; font-weight: 720;
+      background: #fff;
+    }
+    .ident h1 { margin: 28px 0 8px; font-size: 34px; letter-spacing: -.04em; }
+    .ident p { max-width: 28ch; color: rgba(18,32,40,.58); font-size: 14px; line-height: 1.55; }
+    ul { margin-top: 28px; color: rgba(18,32,40,.5); font-size: 12px; line-height: 1.8; list-style: none; }
+    .form {
+      display: grid; align-content: center;
+      padding: 48px 44px;
+      background: rgba(255,255,255,.16);
+    }
+    label { display: grid; gap: 7px; margin-bottom: 12px; font-size: 11px; color: rgba(18,32,40,.55); }
+    input {
+      height: 46px; padding: 0 14px; border: 0; border-radius: 14px;
+      background: rgba(8,17,29,.06); outline: 0;
+    }
+    .go {
+      margin-top: 8px; height: 46px; border: 0; border-radius: 999px;
+      font: inherit; font-weight: 650; cursor: pointer; background: #f4f8fa;
+    }
+    .err { display: none; margin-top: 10px; color: #9a3b32; font-size: 12px; }
+    .form.is-bad .err { display: block; }
+    .done { display: none; }
+    .form.is-ok .fields, .form.is-ok .go, .form.is-ok .err { display: none; }
+    .form.is-ok .done { display: block; }
+  </style>
+</head>
+<body>
+  <article class="sheet">
+    <section class="ident">
+      <div class="mark">P</div>
+      <h1>P Floor</h1>
+      <p>私人办公楼。登录只证明你是操作员，不把 Hermes 密钥放到网页里。</p>
+      <ul>
+        <li>会话由 BFF 签发</li>
+        <li>未登录看不到园区</li>
+        <li>CEO 是你本人，不是 Bot</li>
+      </ul>
+    </section>
+    <form class="form" id="form">
+      <div class="fields">
+        <label>操作员<input value="CEO" /></label>
+        <label>口令<input id="pw" type="password" placeholder="本机口令" /></label>
+      </div>
+      <button class="go" type="submit">签发会话</button>
+      <p class="err">示意：口令为空时的错误条，不代表真校验。</p>
+      <div class="done">
+        <div class="mark">P</div>
+        <h1 style="font-size:22px;margin:16px 0 6px">可以进楼</h1>
+        <p style="color:rgba(18,32,40,.55);font-size:13px">真正实现时这里直接进 campusPreview。</p>
+      </div>
+    </form>
+  </article>
+  <script>
+    document.getElementById('form').addEventListener('submit', (e) => {
+      e.preventDefault()
+      const form = e.currentTarget
+      if (!document.getElementById('pw').value) {
+        form.classList.add('is-bad')
+        form.classList.remove('is-ok')
+        return
+      }
+      form.classList.remove('is-bad')
+      form.classList.add('is-ok')
+    })
+  </script>
+</body>
+</html>

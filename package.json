@@ -1,0 +1,52 @@
+{
+  "name": "p-floor",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "adapter:bff": "node --experimental-sqlite server/adapter/bff.mjs",
+    "adapter:password": "node server/adapter/setPassword.mjs",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "tsc -b --pretty false",
+    "test": "vitest run",
+    "qa": "node scripts/qa/run-qa.mjs",
+    "qa:campus-preview": "node scripts/qa/audit-campus-preview.mjs",
+    "qa:campus-preview:browser": "node scripts/qa/campus-preview-browser-smoke.mjs",
+    "assets:build": "sh scripts/assets/build_proma_assets.sh",
+    "assets:optimize": "sh scripts/assets/optimize_proma_assets.sh",
+    "assets:agent:v51:preflight": "node scripts/assets/v51/preflight-agent-glb.mjs",
+    "assets:agent:v51:stage": "sh scripts/assets/v51/stage-agent-v51.sh",
+    "assets:campus:v51:stage": "sh scripts/assets/v51/stage-campus-v51.sh",
+    "verify": "npm run check && npm run test && npm run build && npm run qa"
+  },
+  "dependencies": {
+    "@gsap/react": "2.1.2",
+    "@react-three/drei": "10.7.7",
+    "@react-three/fiber": "9.7.0",
+    "gsap": "3.15.0",
+    "lucide-react": "1.28.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "three": "0.185.1",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.4.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@types/three": "0.185.3",
+    "@vitejs/plugin-react": "6.0.5",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "meshoptimizer": "^1.2.0",
+    "typescript": "7.0.2",
+    "vite": "8.2.0",
+    "vitest": "^4.1.10"
+  },
+  "overrides": {
+    "@gltf-transform/cli": {
+      "sharp": "0.35.3"
+    }
+  }
+}

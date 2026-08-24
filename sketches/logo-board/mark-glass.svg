@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" role="img" aria-label="P Floor">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e4eef3"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="80" height="80" rx="26" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".9"/>
+  <text x="44" y="59" text-anchor="middle" font-family="SF Pro Display, Avenir Next, Helvetica Neue, sans-serif" font-size="46" font-weight="720" fill="#122028">P</text>
+</svg>

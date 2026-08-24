@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "assetId": "agent_base_v52_accent_mask",
+  "sourceBlend": {
+    "path": "blender/proma_campus_reference_v52_accent_mask.blend",
+    "sha256": "b50e4abe20570a686092f9f005bfb31a8a4b3e9bb13384d5da57e4bc49f14c4c"
+  },
+  "immutableOrigin": {
+    "path": "blender/proma_campus_reference_v51_agent_base_candidate.blend",
+    "sha256": "94f3bef5aeb2af6f4ea1e4f77991f4abfaf8329c941b633bfad8fb7c4579a2c0"
+  },
+  "semanticNodes": {
+    "avatarRoot": "ROOT_AGENT_VISUAL",
+    "rig": "RIG_AGENT_BASE",
+    "footOrigin": "ANCHOR_AGENT_FEET",
+    "anchors": [
+      "ANCHOR_AGENT_FEET",
+      "ANCHOR_AGENT_HEAD",
+      "ANCHOR_AGENT_LABEL",
+      "ANCHOR_AGENT_LOOK"
+    ]
+  },
+  "semanticMaterials": {
+    "departmentAccent": "MAT_AGENT_BASE_V52"
+  },
+  "accentMask": {
+    "attribute": "COLOR_0",
+    "channel": "A",
+    "accentValue": 1,
+    "baseValue": 0,
+    "alphaMode": "OPAQUE"
+  },
+  "requiredBones": [
+    "root",
+    "pelvis",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "upper_arm.L",
+    "upper_arm.R",
+    "forearm.L",
+    "forearm.R",
+    "hand.L",
+    "hand.R",
+    "thigh.L",
+    "thigh.R",
+    "shin.L",
+    "shin.R",
+    "foot.L",
+    "foot.R"
+  ],
+  "clips": {
+    "Idle": "repeat",
+    "Walk": "repeat",
+    "Sit": "repeat",
+    "Type": "repeat",
+    "Talk": "repeat",
+    "SitDown": "once",
+    "StandUp": "once"
+  },
+  "budgets": {
+    "maxBones": 32,
+    "requiredMainSkinnedMeshes": 1,
+    "maxMaterials": 1,
+    "maxDrawCallsPerAvatar": 1,
+    "triangleTargetMin": 8000,
+    "triangleHardMax": 12000,
+    "maxAgentBytes": 2097152,
+    "maxLoopEndpointDelta": 0.001,
+    "maxRootTranslationDriftMetres": 0.01,
+    "maxFullyAnimatedAgents": 24
+  }
+}

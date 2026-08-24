@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "asset_version": "1.0.0",
+  "generator": "blender/generate_proma_assets.py",
+  "blender_version": "5.2.0 LTS",
+  "coordinate_system": {
+    "source": "metres, Z-up, authored forward -Y",
+    "gltf": "metres, Y-up, authored character forward converted from -Y",
+    "agent_origin": "soles at local origin"
+  },
+  "runtime_policy": {
+    "prototype_only": true,
+    "workstation_instances_created_in_r3f": 60,
+    "compression": "none (source masters)",
+    "lod_selection": "R3F selects named ROOT_*_LOD nodes; LOD fallback roots are parked below display plane"
+  },
+  "prototype_roots": {
+    "campus_shell": [
+      "ROOT_CAMPUS_SHELL"
+    ],
+    "workstation_kit": [
+      "ROOT_WORKSTATION_STANDARD",
+      "ROOT_WORKSTATION_CEO",
+      "ROOT_WORKSTATION_STANDARD_LOD1",
+      "ROOT_WORKSTATION_STANDARD_LOD2"
+    ],
+    "environment_kit": [
+      "ROOT_TREE_STANDARD",
+      "ROOT_STREETLIGHT_STANDARD",
+      "ROOT_ENVIRONMENT_KIT",
+      "ROOT_CITY_SILHOUETTE_STRIP"
+    ],
+    "agent_base": [
+      "ROOT_AGENT_VISUAL"
+    ],
+    "hero_props": [
+      "ROOT_HERO_PROPS",
+      "ROOT_EVIDENCE_CABINET",
+      "ROOT_PROMA_DISPATCH_HUB"
+    ]
+  },
+  "agent_rig": {
+    "bone_count": 18,
+    "geometry_mode": "rigid low-poly parts parented to named bones",
+    "upgrade_contract": "ROOT_AGENT_VISUAL, RIG_AGENT_BASE, anchors and clip names remain stable for weighted-mesh replacement"
+  },
+  "required_workstation_anchors": [
+    "ANCHOR_SEAT_ROOT",
+    "ANCHOR_SCREEN_LOOK",
+    "ANCHOR_KEYBOARD_L",
+    "ANCHOR_KEYBOARD_R",
+    "ANCHOR_STAND_L",
+    "ANCHOR_STAND_R",
+    "ANCHOR_APPROACH",
+    "ANCHOR_CAMERA_FOCUS"
+  ],
+  "agent_clips": [
+    "Idle",
+    "Walk",
+    "Sit",
+    "Type",
+    "Talk",
+    "SitDown",
+    "StandUp"
+  ],
+  "assets": [
+    {
+      "id": "campus_shell",
+      "uri": "/assets/3d/source/campus_shell.glb",
+      "source_file": "public/assets/3d/source/campus_shell.glb",
+      "sha256": "cab92a65f235edf2359d4d545daaa0ba0d010c661da95cb66491bdd714d26fea",
+      "bytes": 127040,
+      "objects": 37,
+      "mesh_objects": 22,
+      "armatures": 0,
+      "empties": 15,
+      "triangles_evaluated": 1656
+    },
+    {
+      "id": "workstation_kit",
+      "uri": "/assets/3d/source/workstation_kit.glb",
+      "source_file": "public/assets/3d/source/workstation_kit.glb",
+      "sha256": "5721666dfa3322c87507043476eb9b1e1fde6b870e7cfec28602e681bae29af6",
+      "bytes": 335372,
+      "objects": 65,
+      "mesh_objects": 45,
+      "armatures": 0,
+      "empties": 20,
+      "triangles_evaluated": 4448
+    },
+    {
+      "id": "environment_kit",
+      "uri": "/assets/3d/source/environment_kit.glb",
+      "source_file": "public/assets/3d/source/environment_kit.glb",
+      "sha256": "f33558e3b4f612f7cf137e176964bfe83b13b6f5f0d34216f79042e93c6a08af",
+      "bytes": 252600,
+      "objects": 37,
+      "mesh_objects": 31,
+      "armatures": 0,
+      "empties": 6,
+      "triangles_evaluated": 3244
+    },
+    {
+      "id": "agent_base",
+      "uri": "/assets/3d/source/agent_base.glb",
+      "source_file": "public/assets/3d/source/agent_base.glb",
+      "sha256": "065902093f97a1801eac43a7e426cd65d083d1ad89e613462c45e0009b10f2e7",
+      "bytes": 243376,
+      "objects": 19,
+      "mesh_objects": 13,
+      "armatures": 1,
+      "empties": 5,
+      "triangles_evaluated": 2172
+    },
+    {
+      "id": "hero_props",
+      "uri": "/assets/3d/source/hero_props.glb",
+      "source_file": "public/assets/3d/source/hero_props.glb",
+      "sha256": "b47a125846836a48cf6106dc7aa29342e714ef266a0a5f06116c52957da30252",
+      "bytes": 224176,
+      "objects": 39,
+      "mesh_objects": 35,
+      "armatures": 0,
+      "empties": 4,
+      "triangles_evaluated": 2984
+    }
+  ],
+  "totals": {
+    "objects": 197,
+    "mesh_objects": 146,
+    "armatures": 1,
+    "empties": 50,
+    "triangles_evaluated": 14504,
+    "bytes": 1182564
+  },
+  "blend_master": {
+    "source_file": "blender/proma_assets.blend",
+    "sha256": "9ea785ddc63ffe12dbb3a1c5f845194118449fc6b75a16680440e817b670961f",
+    "bytes": 265490
+  }
+}

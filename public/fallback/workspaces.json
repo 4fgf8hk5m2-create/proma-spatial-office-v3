@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "mode": "readonly-fallback",
+  "readOnly": true,
+  "totalWorkspaces": 10,
+  "totalWorkstations": 55,
+  "notice": "这是低性能或无WebGL环境的只读快照，不启动Proma/Hermes任务。",
+  "workspaces": [
+    {
+      "id": "ceo",
+      "label": "CEO办公室",
+      "center": [-16.5, 0.08, -10.2],
+      "workstations": [
+        { "id": "ceo-01", "label": "CEO主桌", "state": "occupied" }
+      ]
+    },
+    {
+      "id": "situation",
+      "label": "态势感知",
+      "center": [-5.5, 0.08, -10.2],
+      "workstations": [
+        { "id": "situation-01", "label": "信号筛选", "state": "occupied" },
+        { "id": "situation-02", "label": "原文核验", "state": "occupied" },
+        { "id": "situation-03", "label": "本地语种", "state": "idle" },
+        { "id": "situation-04", "label": "地理研判", "state": "idle" },
+        { "id": "situation-05", "label": "反向证据", "state": "idle" },
+        { "id": "situation-06", "label": "信号归档", "state": "idle" }
+      ]
+    },
+    {
+      "id": "portrait",
+      "label": "人物刻画",
+      "center": [5.5, 0.08, -10.2],
+      "workstations": [
+        { "id": "portrait-01", "label": "Skill Lead", "state": "occupied" },
+        { "id": "portrait-02", "label": "身份核验", "state": "occupied" },
+        { "id": "portrait-03", "label": "履历研究", "state": "idle" },
+        { "id": "portrait-04", "label": "关系网络", "state": "idle" },
+        { "id": "portrait-05", "label": "社交动态", "state": "idle" },
+        { "id": "portrait-06", "label": "争议核验", "state": "idle" }
+      ]
+    },
+    {
+      "id": "extension-a",
+      "label": "扩展工作区A",
+      "center": [16.5, 0.08, -10.2],
+      "workstations": [
+        { "id": "extension-a-01", "label": "待机01", "state": "idle" },
+        { "id": "extension-a-02", "label": "待机02", "state": "idle" },
+        { "id": "extension-a-03", "label": "待机03", "state": "idle" },
+        { "id": "extension-a-04", "label": "待机04", "state": "idle" },
+        { "id": "extension-a-05", "label": "待机05", "state": "idle" },
+        { "id": "extension-a-06", "label": "待机06", "state": "idle" }
+      ]
+    },
+    {
+      "id": "dispatch",
+      "label": "运行监控",
+      "center": [-16.5, 0.08, 0],
+      "workstations": [
+        { "id": "dispatch-01", "label": "任务入口", "state": "idle" },
+        { "id": "dispatch-02", "label": "Skill队列", "state": "idle" },
+        { "id": "dispatch-03", "label": "Agent调度", "state": "idle" },
+        { "id": "dispatch-04", "label": "并发监控", "state": "idle" },
+        { "id": "dispatch-05", "label": "会话桥接", "state": "idle" },
+        { "id": "dispatch-06", "label": "审计流水", "state": "idle" }
+      ]
+    },
+    {
+      "id": "operations",
+      "label": "运维区",
+      "center": [16.5, 0.08, 0],
+      "workstations": [
+        { "id": "operations-01", "label": "系统健康", "state": "occupied" },
+        { "id": "operations-02", "label": "运行日志", "state": "occupied" },
+        { "id": "operations-03", "label": "故障响应", "state": "idle" },
+        { "id": "operations-04", "label": "发布配置", "state": "idle" },
+        { "id": "operations-05", "label": "安全审计", "state": "idle" },
+        { "id": "operations-06", "label": "备份归档", "state": "idle" }
+      ]
+    },
+    {
+      "id": "institution",
+      "label": "机构调研",
+      "center": [-16.5, 0.08, 10.2],
+      "workstations": [
+        { "id": "institution-01", "label": "Skill Lead", "state": "occupied" },
+        { "id": "institution-02", "label": "资金与项目", "state": "occupied" },
+        { "id": "institution-03", "label": "治理结构", "state": "idle" },
+        { "id": "institution-04", "label": "人员网络", "state": "idle" },
+        { "id": "institution-05", "label": "法务争议", "state": "idle" },
+        { "id": "institution-06", "label": "涉华动态", "state": "idle" }
+      ]
+    },
+    {
+      "id": "kreport",
+      "label": "K报研究",
+      "center": [-5.5, 0.08, 10.2],
+      "workstations": [
+        { "id": "kreport-01", "label": "Skill Lead", "state": "occupied" },
+        { "id": "kreport-02", "label": "政策原文", "state": "occupied" },
+        { "id": "kreport-03", "label": "数据证据", "state": "idle" },
+        { "id": "kreport-04", "label": "影响研判", "state": "idle" },
+        { "id": "kreport-05", "label": "反向证据", "state": "idle" },
+        { "id": "kreport-06", "label": "统稿脚注", "state": "idle" }
+      ]
+    },
+    {
+      "id": "qa",
+      "label": "证据质检",
+      "center": [5.5, 0.08, 10.2],
+      "workstations": [
+        { "id": "qa-01", "label": "QA Lead", "state": "occupied" },
+        { "id": "qa-02", "label": "反向证据", "state": "occupied" },
+        { "id": "qa-03", "label": "来源复核", "state": "idle" },
+        { "id": "qa-04", "label": "结构检查", "state": "idle" },
+        { "id": "qa-05", "label": "链接校验", "state": "idle" },
+        { "id": "qa-06", "label": "哈希归档", "state": "idle" }
+      ]
+    },
+    {
+      "id": "extension-b",
+      "label": "扩展工作区B",
+      "center": [16.5, 0.08, 10.2],
+      "workstations": [
+        { "id": "extension-b-01", "label": "待机01", "state": "idle" },
+        { "id": "extension-b-02", "label": "待机02", "state": "idle" },
+        { "id": "extension-b-03", "label": "待机03", "state": "idle" },
+        { "id": "extension-b-04", "label": "待机04", "state": "idle" },
+        { "id": "extension-b-05", "label": "待机05", "state": "idle" },
+        { "id": "extension-b-06", "label": "待机06", "state": "idle" }
+      ]
+    }
+  ]
+}

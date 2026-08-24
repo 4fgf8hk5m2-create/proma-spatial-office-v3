@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P Floor · 园区门</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "SF Pro Display", "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #122028;
+      background:
+        radial-gradient(1200px 640px at 18% 12%, rgba(255,255,255,.55), transparent 55%),
+        radial-gradient(900px 520px at 88% 78%, rgba(113,131,241,.18), transparent 50%),
+        linear-gradient(180deg, #cfe4ee 0%, #b7d4e4 42%, #9ec0d2 100%);
+      overflow: hidden;
+    }
+    .sky {
+      position: fixed; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.2), transparent 28%),
+        repeating-linear-gradient(105deg, transparent 0 18px, rgba(255,255,255,.04) 18px 19px);
+      pointer-events: none;
+    }
+    .floor {
+      position: fixed; left: -10%; right: -10%; bottom: -8%;
+      height: 38%;
+      background: linear-gradient(180deg, rgba(18,32,40,.06), rgba(18,32,40,.22));
+      transform: perspective(800px) rotateX(58deg);
+      pointer-events: none;
+    }
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 48px 24px;
+    }
+    .gate {
+      position: relative;
+      width: min(420px, 92vw);
+      padding: 28px 26px 22px;
+      border: 1px solid rgba(255,255,255,.42);
+      border-radius: 32px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.08) 32%, rgba(255,255,255,.05) 100%),
+        rgba(255,255,255,.12);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.78),
+        inset 0 -1px 0 rgba(8,16,28,.12),
+        0 24px 60px rgba(18,40,52,.16);
+      backdrop-filter: blur(22px) saturate(1.7);
+      isolation: auto;
+    }
+    .gate::before {
+      content: "";
+      position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(180deg, rgba(255,255,255,.45), transparent 36%);
+      mix-blend-mode: screen;
+    }
+    .mark {
+      width: 36px; height: 36px; border-radius: 13px;
+      display: grid; place-items: center;
+      color: #102028; font-weight: 700; letter-spacing: -.04em;
+      background: linear-gradient(180deg, #fff, rgba(255,255,255,.7));
+      box-shadow: inset 0 1px 0 #fff, 0 8px 18px rgba(16,32,40,.12);
+    }
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    header h1 { font-size: 20px; font-weight: 620; letter-spacing: -.03em; }
+    header p { color: rgba(18,32,40,.58); font-size: 12px; margin-top: 2px; }
+    label { display: grid; gap: 6px; margin-bottom: 10px; color: rgba(18,32,40,.62); font-size: 11px; }
+    input {
+      height: 44px; padding: 0 14px; border: 0; border-radius: 14px;
+      color: #102028; background: rgba(8,17,29,.06);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
+      outline: 0;
+    }
+    input::placeholder { color: rgba(18,32,40,.35); }
+    .row { display: flex; gap: 10px; margin-top: 16px; }
+    button {
+      font: inherit; cursor: pointer; border: 0;
+    }
+    .go {
+      flex: 1; height: 44px; border-radius: 999px;
+      color: #102028; font-weight: 620;
+      background: #f4f8fa;
+      box-shadow: inset 0 1px 0 #fff, 0 8px 20px rgba(16,32,40,.14);
+    }
+    .go:hover { background: #fff; }
+    .ghost {
+      height: 44px; padding: 0 16px; border-radius: 999px;
+      color: rgba(16,32,40,.62); background: transparent;
+    }
+    .note { margin-top: 14px; color: rgba(18,32,40,.48); font-size: 11px; line-height: 1.45; }
+    .ok { display: none; text-align: center; padding: 18px 8px 8px; }
+    .gate.is-in .form { display: none; }
+    .gate.is-in .ok { display: block; }
+    .ok b { display: block; font-size: 18px; margin: 10px 0 6px; }
+    .ok span { color: rgba(18,32,40,.55); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="lg-refract"></filter></svg>
+  <div class="sky"></div>
+  <div class="floor"></div>
+  <main class="wrap">
+    <article class="gate" id="gate">
+      <header>
+        <div class="mark">P</div>
+        <div>
+          <h1>P Floor</h1>
+          <p>本机办公室 · 未签发会话</p>
+        </div>
+      </header>
+      <form class="form" id="form">
+        <label>操作员<input value="CEO" autocomplete="username" /></label>
+        <label>口令<input type="password" placeholder="只验 BFF，不进 Hermes" autocomplete="current-password" /></label>
+        <div class="row">
+          <button class="go" type="submit">进入园区</button>
+          <button class="ghost" type="button">取消</button>
+        </div>
+        <p class="note">示意稿。真正上线时由 BFF 发 HttpOnly Cookie，浏览器不持密钥。</p>
+      </form>
+      <div class="ok">
+        <div class="mark" style="margin:0 auto">P</div>
+        <b>会话已签发</b>
+        <span>下一帧应直接进楼，不再经过这扇门。</span>
+      </div>
+    </article>
+  </main>
+  <script>
+    document.getElementById('form').addEventListener('submit', (event) => {
+      event.preventDefault()
+      document.getElementById('gate').classList.add('is-in')
+    })
+  </script>
+</body>
+</html>

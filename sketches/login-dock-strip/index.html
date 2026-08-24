@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P Floor · 进入园区</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      font-family: "SF Pro Display", "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #122028;
+      background: #8eafc0;
+    }
+    .panorama {
+      position: fixed; inset: -28px;
+      background: #9ec0d2 url("./campus.png") center / cover no-repeat;
+      filter: blur(22px) saturate(1.05);
+      transform: scale(1.06);
+    }
+    .veil {
+      position: fixed; inset: 0;
+      background: radial-gradient(closest-side at 50% 48%, rgba(183,212,228,.12), rgba(18,32,40,.22));
+      pointer-events: none;
+    }
+    .gate {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: min(300px, calc(100vw - 40px));
+      transform: translate(-50%, -50%);
+      padding: 16px 16px 14px;
+      border: 1px solid rgba(255,255,255,.38);
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.36), rgba(255,255,255,.08)),
+        rgba(18,32,40,.16);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.58), 0 18px 40px rgba(8,16,28,.18);
+      backdrop-filter: blur(18px) saturate(1.65);
+      isolation: auto;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .brand img { width: 40px; height: 36px; flex: none; }
+    .brand b { display: block; font-size: 15px; font-weight: 680; letter-spacing: -.03em; }
+    .brand small { color: rgba(16,32,40,.55); font-size: 11px; }
+    form { display: grid; gap: 6px; }
+    input {
+      width: 100%; height: 36px; padding: 0 12px; border: 0; border-radius: 12px; outline: 0;
+      color: #f4f8fa; background: rgba(8,17,29,.4); font-size: 13px;
+    }
+    input::placeholder { color: #9fb0ba; }
+    button {
+      height: 36px; border: 0; border-radius: 999px; cursor: pointer;
+      color: #102028; font: inherit; font-size: 12px; font-weight: 650;
+      background: #f4f8fa;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+    button:hover { background: #fff; }
+    .ok { display: none; min-height: 36px; align-items: center; font-size: 12px; }
+    .gate.is-in form { display: none; }
+    .gate.is-in .ok { display: flex; }
+  </style>
+</head>
+<body>
+  <div class="panorama" aria-hidden="true"></div>
+  <div class="veil"></div>
+  <section class="gate" id="gate">
+    <div class="brand">
+      <img src="./mark-slab.svg" alt="" />
+      <div><b>P Floor</b><small>本机办公室</small></div>
+    </div>
+    <form id="form">
+      <input name="username" value="CEO" autocomplete="username" aria-label="用户名" />
+      <input name="password" type="password" placeholder="口令" autocomplete="current-password" aria-label="口令" />
+      <button type="submit">进入</button>
+    </form>
+    <p class="ok">会话已签发 · 下一帧进楼</p>
+  </section>
+  <script>
+    document.getElementById('form').addEventListener('submit', (event) => {
+      event.preventDefault()
+      document.getElementById('gate').classList.add('is-in')
+    })
+  </script>
+</body>
+</html>
