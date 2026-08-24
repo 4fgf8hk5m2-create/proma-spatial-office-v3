@@ -105,6 +105,9 @@ function serveStagingPreviewAssets(): Plugin {
 
 export default defineConfig({
   base: process.env.GITHUB_PAGES === '1' ? '/proma-spatial-office-v3/' : '/',
+  build: {
+    cssMinify: process.env.GITHUB_PAGES === '1' ? 'esbuild' : undefined,
+  },
   plugins: [proxyAdapterBff(), react(), serveStagingPreviewAssets()],
   server: {
     host: '127.0.0.1',

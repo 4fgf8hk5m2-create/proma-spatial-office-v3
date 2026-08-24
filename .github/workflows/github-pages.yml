@@ -23,8 +23,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm i --no-save @rolldown/binding-linux-x64-gnu
+      - run: npm install
       - run: npx vite build
         env:
           GITHUB_PAGES: "1"
