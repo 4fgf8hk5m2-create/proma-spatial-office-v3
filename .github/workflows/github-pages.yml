@@ -24,7 +24,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npx vite build
         env:
           GITHUB_PAGES: "1"
       - name: SPA fallback for GitHub Pages
