@@ -106,10 +106,10 @@ export const agents: Agent[] = [
     tools: ['X-Ray', '链接复核', '冲突证据'],
   },
   {
-    id: 'tang', name: 'Jamie Wells', role: 'QA Lead', department: 'qa', departmentName: '证据质检',
-    task: '核对脚注、来源原文和证据冻结状态。', phase: '正在前往协作桌', progress: 88,
-    color: '#5ccf98', position: [9.1, 0.16, 4.2], pose: 'walk', model: 'GPT · 高推理',
-    tools: ['结构检查', '超链接QA', '哈希校验'],
+    id: 'tang', name: 'Aldric Vane', role: '参谋助手', department: 'qa', departmentName: '参谋支持',
+    task: '承接 CEO 问询，跨线参谋与研判支持。', phase: '待命 · 承接 CEO 问询', progress: 88,
+    color: '#5ccf98', position: [9.1, 0.16, 4.2], pose: 'walk', model: 'GPT · 最高档',
+    tools: ['跨线研判', '问询承接', '审计摘要'],
   },
 ]
 

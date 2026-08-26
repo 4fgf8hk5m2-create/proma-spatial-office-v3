@@ -1560,7 +1560,7 @@ function MeetingContent() {
     <div className="hud-meeting">
       <MockNotice />
       <div className="hud-meeting-grid">
-        <section><h3>模拟参会人</h3>{['Proma · 主持', 'Ethan Brooks · K报 Lead', 'Owen Grant · 态势 Lead', 'Jamie Wells · QA Lead'].map((item) => <p key={item}><Users size={14} aria-hidden="true" />{item}</p>)}</section>
+        <section><h3>模拟参会人</h3>{['Proma · 主持', 'Ethan Brooks · K报 Lead', 'Owen Grant · 态势 Lead', 'Aldric Vane · 参谋助手'].map((item) => <p key={item}><Users size={14} aria-hidden="true" />{item}</p>)}</section>
         <section><h3>议程</h3>{['冻结证据边界', '处理二手媒体冲突', 'CEO 大纲裁决'].map((item, index) => <p key={item}><b>{index + 1}</b>{item}</p>)}</section>
         <section><h3>预置交接记录</h3><p>态势感知移交 6 条待核验来源</p><p>质检退回 1 条发布日期不明材料</p><p>K报等待大纲模拟裁决</p></section>
       </div>

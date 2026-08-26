@@ -30,6 +30,7 @@ export const CAMPUS_WORKER_PROFILES = {
   he: 'collectv1',
   luo: 'writev1',
   wen: 'xv1',
+  tang: 'analystv1',
   'runtime-engineer': 'test11',
 } as const
 
@@ -114,9 +115,10 @@ export const PERSONNEL_SORT_RANK: Readonly<Record<string, number>> = {
   luo: 33,
   xv1: 34,
   wen: 34,
+  analystv1: 26,
+  tang: 26,
   proma: 90,
   'dispatch-scheduler': 91,
-  tang: 92,
 }
 
 export function personnelSortRank(id: string): number {

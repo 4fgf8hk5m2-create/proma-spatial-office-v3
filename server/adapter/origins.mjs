@@ -23,6 +23,18 @@ export function isHttpsGithubPages(origin) {
   }
 }
 
+export function isHttpsTailscale(origin) {
+  try {
+    const url = new URL(String(origin).trim())
+    const host = url.hostname
+    const tailnet = host === 'ts.net' || host.endsWith('.ts.net')
+    if (!tailnet) return false
+    return url.protocol === 'https:' || url.protocol === 'http:'
+  } catch {
+    return false
+  }
+}
+
 export function isHttpsCloudflareTunnel(origin) {
   try {
     const url = new URL(String(origin).trim())
@@ -42,6 +54,7 @@ export function allowedOrigin(origin, {
   allowVercel = process.env.ADAPTER_ALLOW_VERCEL,
   allowCloudflare = process.env.ADAPTER_ALLOW_CLOUDFLARE,
   allowGithubPages = process.env.ADAPTER_ALLOW_GITHUB_PAGES,
+  allowTailscale = process.env.ADAPTER_ALLOW_TAILSCALE,
 } = {}) {
   if (!origin) return false
   const normalized = String(origin).trim().replace(/\/+$/, '')
@@ -49,6 +62,8 @@ export function allowedOrigin(origin, {
   if (listedOrigins(extra).includes(normalized)) return true
   const githubOn = allowGithubPages === '1' || allowGithubPages === 'true'
   if (githubOn && isHttpsGithubPages(normalized)) return true
+  const tailscaleOn = allowTailscale === '1' || allowTailscale === 'true'
+  if (tailscaleOn && isHttpsTailscale(normalized)) return true
   const cloudflareOn = allowCloudflare === '1' || allowCloudflare === 'true'
   if (cloudflareOn && isHttpsCloudflareTunnel(normalized)) return true
   const vercelOn = allowVercel === '1' || allowVercel === 'true'

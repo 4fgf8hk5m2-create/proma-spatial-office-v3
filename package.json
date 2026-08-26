@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "adapter:bff": "node --experimental-sqlite server/adapter/bff.mjs",
+    "adapter:edge": "node server/adapter/edge.mjs",
+    "adapter:tunnel": "cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8790",
     "adapter:password": "node server/adapter/setPassword.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",

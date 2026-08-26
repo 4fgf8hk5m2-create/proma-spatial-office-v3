@@ -104,14 +104,14 @@ export const agentAssignments: readonly AgentAssignment[] = [
     color: '#5ccf98', model: 'GPT · 最高档', tools: ['X-Ray', '链接复核', '冲突证据'],
   }),
   assigned({
-    id: 'tang', name: 'Jamie Wells', role: 'QA Lead', workspaceId: 'qa', slot: '02', anchor: 'approach', pose: 'walk',
+    id: 'tang', name: 'Aldric Vane', role: '参谋助手', workspaceId: 'qa', slot: '02', anchor: 'approach', pose: 'walk',
     routeId: auditedAgentRouteByAgentId.get('tang')!.pathId,
     routeMode: 'ping-pong',
     collisionRadius: auditedAgentRouteByAgentId.get('tang')!.collisionRadius,
     routeStartId: 'agent-route:tang:south',
-    destinationId: auditedAgentRouteByAgentId.get('tang')!.destinationId, task: '核对脚注、来源原文和证据冻结状态。',
-    phase: '正在巡视质检通道', progress: 88, color: '#5ccf98', model: 'GPT · 高推理',
-    tools: ['结构检查', '超链接QA', '哈希校验'],
+    destinationId: auditedAgentRouteByAgentId.get('tang')!.destinationId, task: '承接 CEO 问询，跨线参谋与研判支持。',
+    phase: '待命 · 承接 CEO 问询', progress: 88, color: '#5ccf98', model: 'GPT · 最高档',
+    tools: ['跨线研判', '问询承接', '审计摘要'],
   }),
   assigned({
     id: 'ops-lead', name: 'Jordan Cross', role: '运维负责人', workspaceId: 'operations', slot: '01', anchor: 'seat', pose: 'sit',

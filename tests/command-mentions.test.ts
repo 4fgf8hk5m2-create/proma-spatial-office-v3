@@ -13,7 +13,7 @@ const rows = [
   { id: 'test11', name: 'BOT/Agent运维部', detail: 'test11' },
   { id: 'scoutv1', name: 'world monitor 专职工人 V1.0', detail: 'scoutv1' },
   { id: 'proma', name: 'Proma', detail: '运营总管' },
-  { id: 'tang', name: 'Jamie Wells', detail: 'QA Lead' },
+  { id: 'tang', name: 'Aldric Vane', detail: '参谋助手' },
 ]
 
 describe('command @ mentions', () => {
@@ -28,13 +28,15 @@ describe('command @ mentions', () => {
   it('lists only seated Bots and filters by name or id', () => {
     expect(isMentionableId('sitpmv1')).toBe(true)
     expect(isMentionableId('test11')).toBe(true)
+    expect(isMentionableId('analystv1')).toBe(true)
     expect(isMentionableId('proma')).toBe(false)
-    expect(isMentionableId('tang')).toBe(false)
+    expect(isMentionableId('tang')).toBe(true)
     expect(filterMentionCandidates(rows, '').map((row) => row.id)).toEqual([
       'default',
       'sitpmv1',
       'test11',
       'scoutv1',
+      'tang',
     ])
     expect(filterMentionCandidates(rows, '态').map((row) => row.id)).toEqual(['sitpmv1'])
     expect(filterMentionCandidates(rows, 'bot').map((row) => row.id)).toEqual(['test11'])

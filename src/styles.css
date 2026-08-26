@@ -1260,7 +1260,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .login-card-motion { transform-origin: 50% 50%; }
 .login-panorama {
   position: absolute; inset: -28px;
-  background: #9ec0d2 url('/login/campus.png') center / cover no-repeat;
+  background: #9ec0d2 url('/login/campus.jpg') center / cover no-repeat;
   filter: blur(22px) saturate(1.05);
   transform: scale(1.06);
 }

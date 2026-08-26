@@ -38,6 +38,7 @@ const PROFILE_COLOR: Record<string, string> = {
   writev1: '#f27669',
   collectv1: '#70d9e8',
   xv1: '#c084fc',
+  analystv1: '#5ccf98',
 }
 
 export function personnelRowsFromSnapshot(snapshot: AdapterSnapshot): PersonnelRow[] {

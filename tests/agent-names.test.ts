@@ -14,7 +14,7 @@ const expectedEnglishNames = new Map([
   ['qin', 'Ethan Brooks'],
   ['luo', 'Casey Moore'],
   ['wen', 'Quinn Stone'],
-  ['tang', 'Jamie Wells'],
+  ['tang', 'Aldric Vane'],
   ['ops-lead', 'Jordan Cross'],
   ['runtime-engineer', 'Taylor Park'],
 ] as const)

@@ -79,7 +79,7 @@ describe('workspace command mapping', () => {
     expect(resolveLiveCommandTarget(null)).toBeNull()
     expect(resolveLiveCommandTarget('han')).toBe('rocketv1')
     expect(resolveLiveCommandTarget('yu')).toBe('scoutv1')
-    expect(resolveLiveCommandTarget('tang')).toBeNull()
+    expect(resolveLiveCommandTarget('tang')).toBe('analystv1')
     expect(resolveLiveCommandTarget('proma')).toBeNull()
     expect(resolveLiveCommandTarget('runtime-engineer')).toBe('test11')
   })
@@ -111,6 +111,7 @@ describe('workspace command mapping', () => {
     expect(isPersonnelRowSelected('scoutv1', 'yu')).toBe(true)
     expect(isPersonnelRowSelected('sitpmv1', 'yu')).toBe(false)
     expect(isPersonnelRowSelected('test11', 'tang')).toBe(false)
+    expect(isPersonnelRowSelected('analystv1', 'tang')).toBe(true)
   })
 
   it('keeps a 3D Skill Lead click on that actor while the dock follows the Bot', () => {
@@ -128,7 +129,7 @@ describe('workspace command mapping', () => {
     expect(commandProfileForCampusAgent('he')).toBe('collectv1')
     expect(commandProfileForCampusAgent('luo')).toBe('writev1')
     expect(commandProfileForCampusAgent('wen')).toBe('xv1')
-    expect(commandProfileForCampusAgent('tang')).toBeNull()
+    expect(commandProfileForCampusAgent('tang')).toBe('analystv1')
     expect(commandProfileForCampusAgent('runtime-engineer')).toBe('test11')
     expect(commandProfileForCampusAgent('dispatch-scheduler')).toBeNull()
     useSceneStore.getState().selectAgentAt('han', [6.8, 0.1, -9.9])

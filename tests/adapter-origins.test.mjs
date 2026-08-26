@@ -33,4 +33,10 @@ describe('adapter public origins', () => {
     expect(allowedOrigin('http://4fgf8hk5m2-create.github.io', { allowGithubPages: '1' })).toBe(false)
     expect(allowedOrigin('https://evil.example', { allowGithubPages: '1' })).toBe(false)
   })
+
+  it('can allow Tailscale MagicDNS hosts when asked', () => {
+    expect(allowedOrigin('https://oliviamac-mini.tail317776.ts.net', { allowTailscale: '1' })).toBe(true)
+    expect(allowedOrigin('http://oliviamac-mini.tail317776.ts.net:8790', { allowTailscale: '1' })).toBe(true)
+    expect(allowedOrigin('https://evil.example', { allowTailscale: '1' })).toBe(false)
+  })
 })
